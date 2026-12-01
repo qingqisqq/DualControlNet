@@ -916,9 +916,9 @@ class LatentDiffusion(DDPM):
         loss_dict.update({f'{prefix}/loss_vlb': loss_vlb})
 
         # === 结构一致性损失：基于反推出的 x0_pred ===
-        with torch.no_grad():
-            alpha_bar = self.alphas_cumprod[t].reshape(-1, 1, 1, 1).to(model_output.device)
-            x0_pred = (x_noisy - (1 - alpha_bar).sqrt() * model_output) / alpha_bar.sqrt()
+        
+        alpha_bar = self.alphas_cumprod[t].reshape(-1, 1, 1, 1).to(model_output.device)
+        x0_pred = (x_noisy - (1 - alpha_bar).sqrt() * model_output) / alpha_bar.sqrt()
 
         # 分左右图像
         _, _, height, width = x0_pred.shape
